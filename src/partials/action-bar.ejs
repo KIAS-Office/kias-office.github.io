@@ -1,0 +1,5 @@
+<%# Phones only: two fixed actions at the bottom of the screen. %>
+<div class="action-bar" role="group" aria-label="<%= t(site.ui.quickActions) %>">
+  <a class="action-bar__item" href="<%= tel(site.contact.phone) %>"><%= t(site.ui.call) %></a>
+  <a class="action-bar__item action-bar__item--primary" href="<%= href('contact.html') %>"><%= t(site.ui.consult) %></a>
+</div>

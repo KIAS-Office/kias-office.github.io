@@ -1,0 +1,154 @@
+<%
+  const leaders = c.leadership.members;
+  const staff = c.staff.members;
+  const partners = c.partners.members;
+  // Partner diagram: nodes are spread evenly on a ring around KIAS, starting at the top.
+  // With more than ten partners every second node moves to an inner ring.
+  const twoRings = partners.length > 10;
+  const angleOf = (index) => Math.round((360 / partners.length) * index - 90);
+  // Names sit on the outside of the ring: above the nodes in the upper half, below the others.
+  const isUpper = (index) => Math.sin((angleOf(index) * Math.PI) / 180) < -0.2;
+%>
+<%- include('page-head', {
+  title: c.head.title,
+  lead: c.head.lead,
+  subnav: [
+    { href: '#leadership', label: c.leadership.title },
+    { href: '#staff', label: c.staff.title },
+    { href: '#partners', label: c.partners.title },
+  ],
+}) %>
+
+<%# --------------------------------------------------------------- 임원 %>
+<section class="band" id="leadership" aria-labelledby="leadership-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="leadership-title"><%= t(c.leadership.title) %></h2>
+      <p class="sec__lead"><%= t(c.leadership.lead) %></p>
+    </header>
+    <div class="sec__body">
+      <ul class="idcards">
+        <% for (const person of leaders) { %>
+        <li class="idcard" id="<%= person.id %>">
+          <div class="idcard__photo">
+            <%- include('photo', { image: person.photo, alt: '', note: t(site.ui.photoSpec) }) %>
+          </div>
+          <div class="idcard__body">
+            <h3 class="idcard__name"><%= t(person.name) %></h3>
+            <p class="idcard__role"><%= t(person.role) %></p>
+            <dl class="idcard__fields">
+              <div><dt><%= t(c.labels.areas) %></dt><dd><%= t(person.areas) %></dd></div>
+              <div><dt><%= t(c.labels.languages) %></dt><dd><%= t(person.languages) %></dd></div>
+            </dl>
+            <p class="idcard__intro"><%= t(person.intro) %></p>
+            <button class="link" type="button" data-dialog-open="dialog-<%= person.id %>">
+              <%= t(c.labels.viewProfile) %><span class="visually-hidden">: <%= t(person.name) %>, <%= t(person.role) %></span>
+            </button>
+          </div>
+        </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<%# --------------------------------------------------------------- 직원 %>
+<section class="band" id="staff" aria-labelledby="staff-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="staff-title"><%= t(c.staff.title) %></h2>
+      <p class="sec__lead"><%= t(c.staff.lead) %></p>
+    </header>
+    <div class="sec__body">
+      <ul class="staff">
+        <% for (const person of staff) { %>
+        <li class="staff__item">
+          <%- include('photo', { image: person.photo, alt: '', note: t(site.ui.photo) }) %>
+          <p class="staff__name"><%= t(person.name) %></p>
+          <p class="staff__role"><%= t(person.role) %></p>
+        </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<%# ------------------------------------------------------------- 협력단 %>
+<section class="band band--celadon" id="partners" aria-labelledby="partners-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="partners-title"><%= t(c.partners.title) %></h2>
+      <p class="sec__lead"><%= t(c.partners.lead) %></p>
+    </header>
+    <div class="sec__body">
+      <%# KIAS in the centre, every partner connected to it by a line. %>
+      <div class="hub<%= twoRings ? ' hub--two-rings' : '' %>" role="group" aria-label="<%= t(c.partners.diagramLabel) %>">
+        <span class="hub__ring" aria-hidden="true"></span>
+        <% if (twoRings) { %><span class="hub__ring hub__ring--inner" aria-hidden="true"></span><% } %>
+        <ul class="hub__nodes">
+          <% partners.forEach((partner, index) => { %>
+          <% const partnerLogo = findImage(partner.logo); %>
+          <li class="hub__node<%= twoRings && index % 2 ? ' hub__node--inner' : '' %><%= isUpper(index) ? ' hub__node--upper' : '' %>" style="--angle: <%= angleOf(index) %>deg">
+            <span class="hub__spoke" aria-hidden="true"></span>
+            <span class="hub__tag">
+              <span class="hub__label">
+                <span class="hub__name"><%= t(partner.name) %></span>
+                <span class="hub__field"><%= t(partner.field) %></span>
+              </span>
+            </span>
+            <<%- partner.url ? `a href="${partner.url}" target="_blank" rel="noopener" aria-label="${escapeAttr(t(partner.name))}"` : 'span aria-hidden="true"' %> class="hub__logo">
+              <% if (partnerLogo) { %>
+              <img src="<%= asset(partnerLogo) %>" alt="" loading="lazy">
+              <% } else { %>
+              <span class="hub__placeholder"><%= t(site.ui.logo) %></span>
+              <% } %>
+            </<%- partner.url ? 'a' : 'span' %>>
+          </li>
+          <% }) %>
+        </ul>
+        <div class="hub__center">
+          <svg class="seal" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#seal"/></svg>
+          <span class="hub__center-name"><%= site.brand.short %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# Full profiles, opened from the leadership cards. %>
+<% for (const person of leaders) { %>
+<dialog class="dialog" id="dialog-<%= person.id %>" aria-labelledby="dialog-<%= person.id %>-title">
+  <div class="dialog__panel profile">
+    <button class="dialog__close" type="button" data-dialog-close><%= t(site.ui.close) %></button>
+    <div class="profile__photo">
+      <%- include('photo', { image: person.photo, alt: '', note: t(site.ui.photoSpec) }) %>
+    </div>
+    <div class="profile__body">
+      <h2 class="profile__name" id="dialog-<%= person.id %>-title"><%= t(person.name) %></h2>
+      <p class="profile__role"><%= t(person.role) %></p>
+      <dl class="fields fields--sheet">
+        <div><dt><%= t(c.labels.areas) %></dt><dd><%= t(person.areas) %></dd></div>
+        <div><dt><%= t(c.labels.languages) %></dt><dd><%= t(person.languages) %></dd></div>
+        <% if (person.email) { %>
+        <div><dt><%= t(c.labels.email) %></dt><dd><a href="mailto:<%= person.email %>"><%= person.email %></a></dd></div>
+        <% } %>
+      </dl>
+      <p class="profile__intro"><%= t(person.intro) %></p>
+      <% if (person.career && person.career.length) { %>
+      <h3 class="profile__heading"><%= t(c.labels.career) %></h3>
+      <ul class="profile__list">
+        <% for (const line of person.career) { %><li><%= t(line) %></li><% } %>
+      </ul>
+      <% } %>
+      <% if (person.education && person.education.length) { %>
+      <h3 class="profile__heading"><%= t(c.labels.education) %></h3>
+      <ul class="profile__list">
+        <% for (const line of person.education) { %><li><%= t(line) %></li><% } %>
+      </ul>
+      <% } %>
+    </div>
+  </div>
+</dialog>
+<% } %>
+
+<%- include('consult-band') %>

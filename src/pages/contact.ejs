@@ -1,0 +1,172 @@
+<%
+  const form = c.form;
+  const fields = form.fields;
+  const messages = form.messages;
+%>
+<%- include('page-head', {
+  title: c.head.title,
+  lead: c.head.lead,
+  subnav: [
+    { href: '#online', label: c.online.title },
+    { href: '#offline', label: c.offline.title },
+  ],
+}) %>
+
+<%# ------------------------------------------------------- 온라인 상담 신청 %>
+<section class="band" id="online" aria-labelledby="online-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="online-title"><%= t(c.online.title) %></h2>
+      <p class="sec__lead"><%= t(c.online.lead) %></p>
+      <%- include('qr', { image: c.online.qr, caption: c.online.qrCaption }) %>
+    </header>
+
+    <div class="sec__body">
+      <%# The form is laid out like an application sheet: label cells on the left, answers on the right. %>
+      <form class="form" id="consult-form" method="post" novalidate
+            action="<%= site.form.endpoint || `mailto:${site.contact.email}` %>"<%- site.form.endpoint ? '' : ' enctype="text/plain"' %>
+            data-form
+            data-endpoint="<%= site.form.endpoint %>"
+            data-mailto="<%= site.contact.email %>"
+            data-subject="<%= t(messages.mailSubject) %>"
+            data-msg-required="<%= t(messages.required) %>"
+            data-msg-select="<%= t(messages.select) %>"
+            data-msg-email="<%= t(messages.email) %>"
+            data-msg-consent="<%= t(messages.consent) %>"
+            data-msg-summary="<%= t(messages.summary) %>"
+            data-msg-sending="<%= t(messages.sending) %>"
+            data-msg-sent="<%= t(messages.sent) %>"
+            data-msg-mail="<%= t(messages.mail) %>"
+            data-msg-error="<%= t(messages.error) %>">
+        <h3 class="form__title"><%= t(form.title) %></h3>
+
+        <div class="form__sheet">
+          <div class="form__field">
+            <label class="form__label" for="f-name"><%= t(fields.name.label) %> <span class="form__req"><%= t(form.required) %></span></label>
+            <div class="form__control">
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error" data-label="<%= t(fields.name.label) %>">
+              <p class="form__error" id="f-name-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="f-nationality"><%= t(fields.nationality.label) %></label>
+            <div class="form__control">
+              <input id="f-nationality" name="nationality" type="text" autocomplete="country-name" data-label="<%= t(fields.nationality.label) %>">
+            </div>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="f-phone"><%= t(fields.phone.label) %> <span class="form__req"><%= t(form.required) %></span></label>
+            <div class="form__control">
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-phone-error" data-label="<%= t(fields.phone.label) %>">
+              <p class="form__error" id="f-phone-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="f-email"><%= t(fields.email.label) %> <span class="form__req"><%= t(form.required) %></span></label>
+            <div class="form__control">
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-error" data-label="<%= t(fields.email.label) %>">
+              <p class="form__error" id="f-email-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="f-status"><%= t(fields.status.label) %></label>
+            <div class="form__control">
+              <input id="f-status" name="status" type="text" placeholder="<%= t(fields.status.hint) %>" data-label="<%= t(fields.status.label) %>">
+            </div>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="f-service"><%= t(fields.service.label) %> <span class="form__req"><%= t(form.required) %></span></label>
+            <div class="form__control">
+              <select id="f-service" name="service" required aria-describedby="f-service-error" data-label="<%= t(fields.service.label) %>">
+                <option value="" selected disabled><%= t(fields.service.choose) %></option>
+                <% for (const service of data.services.items) { %>
+                <option value="<%= service.id %>"><%= t(service.title) %></option>
+                <% } %>
+              </select>
+              <p class="form__error" id="f-service-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="form__field" role="radiogroup" aria-labelledby="f-language-label">
+            <span class="form__label" id="f-language-label"><%= t(fields.language.label) %></span>
+            <div class="form__control form__choices">
+              <% fields.language.options.forEach((option, index) => { %>
+              <label class="choice"><input type="radio" name="language" value="<%= t(option) %>" data-label="<%= t(fields.language.label) %>"<%= index === (lang === 'ko' ? 0 : 1) ? ' checked' : '' %>> <span><%= t(option) %></span></label>
+              <% }) %>
+            </div>
+          </div>
+
+          <div class="form__field" role="radiogroup" aria-labelledby="f-method-label">
+            <span class="form__label" id="f-method-label"><%= t(fields.method.label) %></span>
+            <div class="form__control form__choices">
+              <% fields.method.options.forEach((option, index) => { %>
+              <label class="choice"><input type="radio" name="method" value="<%= t(option) %>" data-label="<%= t(fields.method.label) %>"<%= index === 0 ? ' checked' : '' %>> <span><%= t(option) %></span></label>
+              <% }) %>
+            </div>
+          </div>
+
+          <div class="form__field form__field--wide">
+            <label class="form__label" for="f-message"><%= t(fields.message.label) %> <span class="form__req"><%= t(form.required) %></span></label>
+            <div class="form__control">
+              <textarea id="f-message" name="message" rows="6" required placeholder="<%= t(fields.message.hint) %>" aria-describedby="f-message-error" data-label="<%= t(fields.message.label) %>"></textarea>
+              <p class="form__error" id="f-message-error" hidden></p>
+            </div>
+          </div>
+        </div>
+
+        <%# Not shown to people: catches automated spam. %>
+        <p class="form__trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+
+        <div class="consent">
+          <h4 class="consent__title"><%= t(form.consent.title) %></h4>
+          <dl class="consent__rows">
+            <% for (const row of form.consent.rows) { %>
+            <div><dt><%= t(row.label) %></dt><dd><%= t(row.text) %></dd></div>
+            <% } %>
+          </dl>
+          <p class="consent__note"><%= t(form.consent.refusal) %> <a class="link" href="<%= href('privacy.html') %>"><%= t(form.consent.link) %></a></p>
+          <label class="choice consent__check">
+            <input type="checkbox" name="consent" value="yes" required aria-describedby="f-consent-error">
+            <span><%= t(form.consent.label) %> <span class="form__req"><%= t(form.required) %></span></span>
+          </label>
+          <p class="form__error" id="f-consent-error" hidden></p>
+        </div>
+
+        <div class="form__actions">
+          <button class="btn btn--primary" type="submit"><%= t(form.submit) %></button>
+          <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+        </div>
+      </form>
+
+      <%- include('team-table', { caption: c.online.teamsTitle, kind: 'mobile' }) %>
+    </div>
+  </div>
+</section>
+
+<%# ----------------------------------------------------- 오프라인 상담 신청 %>
+<section class="band band--celadon" id="offline" aria-labelledby="offline-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="offline-title"><%= t(c.offline.title) %></h2>
+      <p class="sec__lead"><%= t(c.offline.lead) %></p>
+      <%- include('qr', { image: c.offline.qr, caption: c.offline.qrCaption }) %>
+    </header>
+
+    <div class="sec__body">
+      <h3 class="sub-title"><%= t(c.offline.visitTitle) %></h3>
+      <dl class="fields fields--sheet">
+        <div><dt><%= t(site.ui.address) %></dt><dd><%= t(site.contact.address) %></dd></div>
+        <div><dt><%= t(site.ui.hours) %></dt><dd><%= t(site.contact.hours) %></dd></div>
+        <div><dt><%= t(site.ui.officePhone) %></dt><dd><a href="<%= tel(site.contact.phone) %>"><%= site.contact.phone %></a></dd></div>
+      </dl>
+      <p class="after-sheet"><a class="link" href="<%= href('about.html#location') %>"><%= t(c.offline.directions) %></a></p>
+
+      <%- include('team-table', { caption: c.offline.teamsTitle, kind: 'phone' }) %>
+    </div>
+  </div>
+</section>

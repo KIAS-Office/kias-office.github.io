@@ -1,0 +1,48 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <%- include('brand', { where: 'footer' }) %>
+        <p class="site-footer__full" lang="en"><%= site.brand.full %></p>
+      </div>
+      <nav class="site-footer__nav" aria-label="<%= t(site.ui.footerMenu) %>">
+        <ul>
+          <% for (const item of site.nav) { %>
+          <li><a href="<%= href(item.href) %>"><%= t(item.label) %></a></li>
+          <% } %>
+        </ul>
+      </nav>
+    </div>
+
+    <dl class="site-footer__facts">
+      <div>
+        <dt><%= t(site.footer.labels.address) %></dt>
+        <dd><%= t(site.contact.address) %></dd>
+      </div>
+      <div>
+        <dt><%= t(site.footer.labels.reception) %></dt>
+        <dd>
+          <a href="<%= tel(site.contact.phone) %>"><%= site.contact.phone %></a><br>
+          <a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a>
+        </dd>
+      </div>
+      <div>
+        <dt><%= t(site.footer.labels.businessNumber) %></dt>
+        <dd><%= site.contact.businessNumber %></dd>
+      </div>
+      <div>
+        <dt><%= t(site.footer.labels.representative) %></dt>
+        <dd><%= t(site.contact.representative) %></dd>
+      </div>
+    </dl>
+
+    <div class="site-footer__legal">
+      <ul class="site-footer__links">
+        <li><a href="<%= href('disclaimer.html') %>"><%= t(site.footer.disclaimer) %></a></li>
+        <li><a href="<%= href('privacy.html') %>"><strong><%= t(site.footer.privacy) %></strong></a></li>
+      </ul>
+      <p class="site-footer__notice"><%= t(site.footer.notice) %></p>
+      <p class="site-footer__copy">&copy; <%= year %> <%= t(site.footer.copyright) %></p>
+    </div>
+  </div>
+</footer>

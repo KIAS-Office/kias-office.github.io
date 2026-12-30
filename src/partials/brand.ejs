@@ -1,0 +1,13 @@
+<%# The firm's mark. Shows the real logo when content/site.js → brand.logo points to a file. %>
+<% const brandLogo = findImage(site.brand.logo); %>
+<a class="brand brand--<%= where %>" href="<%= href('index.html') %>">
+  <% if (brandLogo) { %>
+  <img class="brand__logo" src="<%= asset(brandLogo) %>" alt="<%= t(site.brand.legalName) %>">
+  <% } else { %>
+  <svg class="seal brand__seal" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#seal"/></svg>
+  <span class="brand__text">
+    <span class="brand__name"><%= site.brand.short %></span>
+    <span class="brand__desc"><%= t(site.brand.descriptor) %></span>
+  </span>
+  <% } %>
+</a>

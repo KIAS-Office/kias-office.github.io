@@ -1,0 +1,22 @@
+<div class="page-head page-head--plain">
+  <div class="wrap">
+    <h1 class="page-head__title"><%= t(c.title) %></h1>
+    <p class="page-head__lead"><%= t(c.text) %></p>
+    <p class="page-head__actions"><a class="btn btn--primary" href="<%= href('index.html') %>"><%= t(c.home) %></a></p>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <ul class="index index--plain">
+      <% for (const item of site.nav) { %>
+      <li>
+        <a class="index__row" href="<%= href(item.href) %>">
+          <span class="index__title"><%= t(item.label) %></span>
+          <span class="index__text"><%= navChildren(item).map((child) => t(child.label)).join(', ') %></span>
+        </a>
+      </li>
+      <% } %>
+    </ul>
+  </div>
+</section>

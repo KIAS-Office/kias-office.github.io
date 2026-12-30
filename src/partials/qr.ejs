@@ -1,0 +1,10 @@
+<%# A QR code, or an empty frame until the image exists. locals: image, caption %>
+<% const qrFile = findImage(locals.image); %>
+<figure class="qr">
+  <% if (qrFile) { %>
+  <img class="qr__code" src="<%= asset(qrFile) %>" alt="" width="132" height="132" loading="lazy">
+  <% } else { %>
+  <span class="qr__code qr__code--empty"><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#qr"/></svg><span>QR</span></span>
+  <% } %>
+  <figcaption><%= t(caption) %></figcaption>
+</figure>

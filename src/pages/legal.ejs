@@ -1,0 +1,30 @@
+<%- include('page-head', { title: c.title, lead: c.lead }) %>
+
+<section class="band">
+  <div class="wrap sec">
+    <nav class="sec__head legal-contents" aria-label="<%= t(data.legal.labels.contents) %>">
+      <ol>
+        <% c.sections.forEach((section, index) => { %>
+        <li><a href="#section-<%= index + 1 %>"><%= t(section.heading) %></a></li>
+        <% }) %>
+      </ol>
+    </nav>
+    <div class="sec__body legal">
+      <% if (c.updated) { %>
+      <p class="legal__updated"><%= t(data.legal.labels.updated) %> <time datetime="<%= c.updated %>"><%= formatDate(c.updated) %></time></p>
+      <% } %>
+      <ol class="legal__sections">
+        <% c.sections.forEach((section, index) => { %>
+        <li class="legal__section" id="section-<%= index + 1 %>">
+          <h2 class="legal__heading"><%= t(section.heading) %></h2>
+          <div class="prose">
+            <% for (const paragraph of section.body) { %>
+            <p><%= t(paragraph) %></p>
+            <% } %>
+          </div>
+        </li>
+        <% }) %>
+      </ol>
+    </div>
+  </div>
+</section>

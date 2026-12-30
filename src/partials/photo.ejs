@@ -1,0 +1,13 @@
+<%#
+  A portrait in the ID-photo ratio (35 × 45).
+  locals: image (path base, may be missing), alt, note (text shown in the empty frame), cls
+%>
+<% const photoFile = findImage(locals.image); %>
+<% if (photoFile) { %>
+<span class="photo <%= locals.cls || '' %>"><img src="<%= asset(photoFile) %>" alt="<%= locals.alt || '' %>" loading="<%= locals.eager ? 'eager' : 'lazy' %>" decoding="async"></span>
+<% } else { %>
+<span class="photo photo--empty <%= locals.cls || '' %>">
+  <svg viewBox="0 0 70 90" aria-hidden="true" focusable="false"><use href="#person"/></svg>
+  <% if (locals.note) { %><span class="photo__note"><%= locals.note %></span><% } %>
+</span>
+<% } %>

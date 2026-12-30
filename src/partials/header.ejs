@@ -1,0 +1,48 @@
+<%- include('sprite') %>
+<header class="site-header" data-header>
+  <div class="wrap site-header__bar">
+    <%- include('brand', { where: 'header' }) %>
+
+    <nav class="primary-nav" aria-label="<%= t(site.ui.mainMenu) %>" data-primary-nav>
+      <ul>
+        <% for (const item of site.nav) { %>
+        <li>
+          <a href="<%= href(item.href) %>" class="<%= item.button ? 'btn btn--primary btn--small' : 'primary-nav__link' %>"<%- page.id === item.id ? ' aria-current="page"' : '' %>><%= t(item.label) %></a>
+        </li>
+        <% } %>
+      </ul>
+    </nav>
+
+    <div class="site-header__tools">
+      <div class="lang-switch" role="group" aria-label="<%= t(site.ui.language) %>">
+        <% for (const item of site.languages) { %>
+        <a href="<%= altHref(item.code) %>" lang="<%= item.code %>" hreflang="<%= item.code %>" data-lang-switch<%- item.code === lang ? ' aria-current="true"' : '' %>>
+          <span class="lang-switch__long"><%= item.label %></span>
+          <span class="lang-switch__short" aria-hidden="true"><%= item.short %></span>
+        </a>
+        <% } %>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"
+              data-menu-toggle data-open-label="<%= t(site.ui.openMenu) %>" data-close-label="<%= t(site.ui.closeMenu) %>">
+        <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+        <span class="visually-hidden" data-menu-label><%= t(site.ui.openMenu) %></span>
+      </button>
+    </div>
+  </div>
+
+  <%# Full menu: a drop-down panel on desktop, a full-screen sheet on phones and tablets. %>
+  <div class="site-menu" id="site-menu" data-menu>
+    <nav class="wrap site-menu__grid" aria-label="<%= t(site.ui.fullMenu) %>">
+      <% for (const item of site.nav) { %>
+      <div class="site-menu__group">
+        <a class="site-menu__title" href="<%= href(item.href) %>"<%- page.id === item.id ? ' aria-current="page"' : '' %>><%= t(item.label) %></a>
+        <ul>
+          <% for (const child of navChildren(item)) { %>
+          <li><a href="<%= href(child.href) %>"><%= t(child.label) %></a></li>
+          <% } %>
+        </ul>
+      </div>
+      <% } %>
+    </nav>
+  </div>
+</header>

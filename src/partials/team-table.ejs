@@ -1,0 +1,25 @@
+<%#
+  Team contacts. locals: caption, kind ('mobile' for the online section, 'phone' for the in-person section)
+%>
+<% const teamContent = data.contact; %>
+<table class="contacts">
+  <caption><%= t(caption) %></caption>
+  <thead>
+    <tr>
+      <th scope="col"><%= t(teamContent.teamTable.team) %></th>
+      <th scope="col"><%= t(teamContent.teamTable.handles) %></th>
+      <th scope="col"><%= t(teamContent.teamTable.email) %></th>
+      <th scope="col"><%= t(teamContent.teamTable[kind]) %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% for (const team of teamContent.teams) { %>
+    <tr>
+      <th scope="row"><%= t(team.name) %></th>
+      <td data-label="<%= t(teamContent.teamTable.handles) %>"><%= team.handles.map((id) => t((serviceById(id) || {}).title)).filter(Boolean).join(', ') %></td>
+      <td data-label="<%= t(teamContent.teamTable.email) %>"><a href="mailto:<%= team.email %>"><%= team.email %></a></td>
+      <td data-label="<%= t(teamContent.teamTable[kind]) %>"><a href="<%= tel(team[kind]) %>"><%= team[kind] %></a></td>
+    </tr>
+    <% } %>
+  </tbody>
+</table>

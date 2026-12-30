@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="<%= lang %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><%= pageTitle %></title>
+<meta name="description" content="<%= pageDescription %>">
+<% if (!site.indexable || page.sitemap === false) { %>
+<meta name="robots" content="noindex, nofollow">
+<% } %>
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#14213a">
+<% if (page.sitemap !== false) { %>
+<link rel="canonical" href="<%= absUrl(lang) %>">
+<% for (const item of site.languages) { %>
+<link rel="alternate" hreflang="<%= item.code %>" href="<%= absUrl(item.code) %>">
+<% } %>
+<link rel="alternate" hreflang="x-default" href="<%= absUrl(site.defaultLang) %>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<%= t(site.brand.legalName) %>">
+<meta property="og:title" content="<%= pageTitle %>">
+<meta property="og:description" content="<%= pageDescription %>">
+<meta property="og:url" content="<%= absUrl(lang) %>">
+<meta property="og:locale" content="<%= lang === 'ko' ? 'ko_KR' : 'en_US' %>">
+<% if (findImage(site.seo.shareImage)) { %>
+<meta property="og:image" content="<%= site.url %>/assets/<%= findImage(site.seo.shareImage) %>">
+<meta name="twitter:card" content="summary_large_image">
+<% } %>
+<% } %>
+<link rel="icon" href="<%= asset('img/favicon.svg') %>" type="image/svg+xml">
+<link rel="apple-touch-icon" href="<%= asset('img/apple-touch-icon.png') %>">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<% for (const font of site.fonts[lang] || []) { %>
+<link rel="stylesheet" href="<%= font %>" media="print" onload="this.media='all'">
+<% } %>
+<noscript>
+<% for (const font of site.fonts[lang] || []) { %>
+<link rel="stylesheet" href="<%= font %>">
+<% } %>
+</noscript>
+<link rel="stylesheet" href="<%= asset('css/main.css') %>">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body class="page-<%= page.id %>">
+<a class="skip-link" href="#main"><%= t(site.ui.skip) %></a>
+<%- include('header') %>
+<main id="main" tabindex="-1">
+<%- body %>
+</main>
+<%- include('footer') %>
+<% if (page.id !== 'contact') { %>
+<%- include('action-bar') %>
+<% } %>
+<script src="<%= asset('js/main.js') %>" defer></script>
+</body>
+</html>

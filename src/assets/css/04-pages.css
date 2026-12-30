@@ -1,0 +1,420 @@
+/* ==========================================================================
+   Page-specific pieces
+   ========================================================================== */
+
+/* ------------------------------------------------------------- Home: hero */
+
+.hero__top {
+  display: grid;
+  gap: 24px;
+  padding-block: clamp(36px, 6vw, 84px) clamp(40px, 5.5vw, 72px);
+}
+
+.hero__title {
+  font-size: var(--step-5);
+  text-wrap: balance;
+}
+
+.nb {
+  white-space: nowrap;
+}
+
+.hero__lead {
+  max-width: 34em;
+  font-size: var(--step-1);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: 24px;
+}
+
+/* Tablets and up: each headline line keeps to one row. --fit is the longest line's width
+   in em (worked out at build time), so the type size follows the space available. */
+@media (min-width: 700px) {
+  .hero__line {
+    display: block;
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, calc(min(100vw - (2 * var(--gutter)), var(--wrap)) / var(--fit, 16)), 2.75rem);
+  }
+}
+
+@media (min-width: 1000px) {
+  .hero__top {
+    gap: 36px;
+  }
+
+  .hero__side {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .hero__actions {
+    flex: none;
+    margin-top: 0;
+  }
+}
+
+/* The leadership photo sheet: eight ID-photo frames in a row (4 × 2 on phones). */
+
+.roster {
+  padding-block: clamp(22px, 3vw, 32px) clamp(36px, 5vw, 60px);
+  overflow: hidden;   /* the seal lands from a larger size; keep that inside the band */
+}
+
+.roster__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.roster__title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.roster__head .link {
+  font-size: 0.9375rem;
+}
+
+.roster__sheet {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px 10px;
+  margin-top: 16px;
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
+}
+
+.roster__item {
+  position: relative;
+  display: block;
+  text-decoration: none;
+}
+
+.roster__item .photo img {
+  filter: grayscale(1) contrast(1.04);
+  transition: filter 0.25s ease;
+}
+
+.roster__item:hover .photo img,
+.roster__item:focus-visible .photo img {
+  filter: none;
+}
+
+.roster__item:hover .photo--empty {
+  border-color: var(--ink);
+}
+
+.roster__name {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  font-weight: var(--display-weight);
+  font-synthesis: none;
+  line-height: 1.35;
+}
+
+.roster__role {
+  display: -webkit-box;
+  margin-top: 1px;
+  overflow: hidden;
+  color: var(--slate);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.roster__item:hover .roster__name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+
+/* The office seal, stamped over the corner of the last photo the way a seal
+   overlaps the photo on a Korean certificate. */
+.roster__seal {
+  position: absolute;
+  right: -11px;
+  top: 0;
+  width: 58%;
+  margin-top: calc(128.57% - 62%);
+  transform: rotate(-6deg);
+  pointer-events: none;
+  animation: stamp 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) 0.45s both;
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: rotate(-6deg) scale(1.7);
+  }
+
+  55% {
+    opacity: 1;
+    transform: rotate(-6deg) scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: rotate(-6deg) scale(1);
+  }
+}
+
+@media (min-width: 760px) {
+  .roster__sheet {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: clamp(10px, 1.4vw, 18px);
+  }
+
+  .roster__name {
+    font-size: 1rem;
+  }
+
+  .roster__role {
+    font-size: var(--step--1);
+  }
+
+  .roster__seal {
+    right: -16px;
+  }
+}
+
+/* -------------------------------------------- Closing consultation band */
+
+.consult {
+  display: grid;
+  gap: 40px;
+}
+
+.consult__title {
+  margin-bottom: 8px;
+  font-family: var(--font-serif);
+  font-size: 1.3125rem;
+  font-weight: var(--display-weight);
+  font-synthesis: none;
+  line-height: 1.4;
+}
+
+.consult__col > p {
+  max-width: 30em;
+  color: var(--on-ink-soft);
+}
+
+.consult__col .fields {
+  margin-block: 20px 24px;
+  border-bottom: 1px solid var(--rule-on-ink);
+}
+
+@media (min-width: 700px) {
+  .consult {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(32px, 5vw, 72px);
+  }
+
+  .consult__col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .consult__col .fields {
+    align-self: stretch;
+  }
+
+  .consult__col .btn {
+    margin-top: auto;
+  }
+}
+
+/* --------------------------------------------------------- About: greeting */
+
+.greeting {
+  display: grid;
+  gap: 28px;
+}
+
+.greeting__photo {
+  order: -1;
+  width: min(150px, 44%);
+}
+
+.greeting .prose {
+  margin-top: 24px;
+}
+
+.signature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 36px;
+}
+
+.signature__role {
+  color: var(--slate);
+  font-size: 0.9375rem;
+}
+
+/* The name and its seal stay together when the line wraps. */
+.signature__sign {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.signature__name {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: var(--display-weight);
+  font-synthesis: none;
+  line-height: 1.3;
+}
+
+html:lang(ko) .signature__name {
+  letter-spacing: 0.24em;
+}
+
+/* The seal beside the signature, where a signed Korean document carries (인). */
+.signature__seal {
+  width: 48px;
+  margin-left: -10px;   /* in Korean documents the seal overlaps the end of the name */
+  transform: rotate(5deg);
+}
+
+html:lang(en) .signature__seal {
+  margin-left: 10px;
+}
+
+@media (min-width: 760px) {
+  .greeting {
+    grid-template-columns: minmax(0, 1fr) 210px;
+    column-gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .greeting__photo {
+    order: 0;
+    width: auto;
+  }
+}
+
+/* ---------------------------------------------------------------- Services */
+
+.service-index ul {
+  display: grid;
+  border-top: 1px solid var(--rule);
+}
+
+.service-index a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.service-index a:hover {
+  background: var(--celadon);
+}
+
+.service-index a[aria-current="true"] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+@media (min-width: 600px) and (max-width: 959px) {
+  .service-index ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+}
+
+@media (min-width: 960px) {
+  .service-index ul {
+    border-top: 0;
+  }
+
+  .service-index li:first-child a {
+    margin-top: -8px;
+  }
+}
+
+.service {
+  padding-block: clamp(36px, 5vw, 56px);
+  border-top: 1px solid var(--rule);
+}
+
+.service:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.service:last-child {
+  padding-bottom: 0;
+}
+
+.service__title {
+  font-family: var(--font-serif);
+  font-size: var(--step-3);
+  font-weight: var(--display-weight);
+  font-synthesis: none;
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-leading);
+}
+
+.service__summary {
+  max-width: var(--measure);
+  margin-top: 12px;
+  font-size: var(--step-1);
+}
+
+.service__detail {
+  display: grid;
+  gap: 24px 48px;
+  margin-top: 26px;
+}
+
+.service__label {
+  margin-bottom: 8px;
+  color: var(--slate);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.lines li {
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9688rem;
+  line-height: 1.55;
+}
+
+.lines li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.service__ask {
+  margin-top: 22px;
+}
+
+@media (min-width: 760px) {
+  .service__detail {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+}

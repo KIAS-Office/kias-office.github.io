@@ -1,0 +1,25 @@
+<%#
+  Title block at the top of every inner page.
+  locals: title, lead, subnav [{ href, label }]
+%>
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="<%= t(site.ui.breadcrumb) %>">
+      <ol>
+        <li><a href="<%= href('index.html') %>"><%= t(site.ui.home) %></a></li>
+        <li aria-current="page"><%= t(title) %></li>
+      </ol>
+    </nav>
+    <h1 class="page-head__title"><%= t(title) %></h1>
+    <% if (locals.lead) { %><p class="page-head__lead"><%= t(lead) %></p><% } %>
+    <% if (locals.subnav && subnav.length) { %>
+    <nav class="subnav" aria-label="<%= t(site.ui.onThisPage) %>">
+      <ul>
+        <% for (const link of subnav) { %>
+        <li><a href="<%= link.href %>"><%= t(link.label) %></a></li>
+        <% } %>
+      </ul>
+    </nav>
+    <% } %>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+<%- include('page-head', {
+  title: c.head.title,
+  lead: c.head.lead,
+  subnav: [
+    { href: '#greeting', label: c.greeting.title },
+    { href: '#vision', label: c.vision.title },
+    { href: '#location', label: c.location.title },
+  ],
+}) %>
+
+<%# ------------------------------------------------------------- 인사말 %>
+<section class="band" id="greeting" aria-labelledby="greeting-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="greeting-title"><%= t(c.greeting.title) %></h2>
+    </header>
+    <div class="sec__body greeting">
+      <div class="greeting__text">
+        <p class="statement"><%= t(c.greeting.opening) %></p>
+        <div class="prose">
+          <% for (const paragraph of c.greeting.paragraphs) { %>
+          <p><%= t(paragraph) %></p>
+          <% } %>
+        </div>
+        <p class="signature">
+          <span class="signature__role"><%= t(c.greeting.signature.role) %></span>
+          <span class="signature__sign">
+            <span class="signature__name"><%= t(c.greeting.signature.name) %></span>
+            <svg class="seal signature__seal" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#seal-pressed"/></svg>
+          </span>
+        </p>
+      </div>
+      <div class="greeting__photo">
+        <%- include('photo', { image: c.greeting.photo, alt: `${t(c.greeting.signature.name)}, ${t(c.greeting.signature.role)}`, note: t(site.ui.photoSpec) }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# --------------------------------------------------------------- 비전 %>
+<section class="band band--celadon" id="vision" aria-labelledby="vision-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="vision-title"><%= t(c.vision.title) %></h2>
+    </header>
+    <div class="sec__body">
+      <p class="statement"><%= t(c.vision.statement) %></p>
+    </div>
+  </div>
+</section>
+
+<%# ----------------------------------------------------------- 오시는 길 %>
+<section class="band" id="location" aria-labelledby="location-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="location-title"><%= t(c.location.title) %></h2>
+      <p class="sec__lead"><%= t(site.contact.address) %></p>
+    </header>
+    <div class="sec__body">
+      <% if (site.contact.mapEmbed) { %>
+      <div class="map"><iframe src="<%= site.contact.mapEmbed %>" title="<%= t(c.location.title) %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <% } else { %>
+      <div class="map map--empty">
+        <svg class="map__pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#pin"/></svg>
+        <p><%= t(c.location.mapPlaceholder) %></p>
+      </div>
+      <% } %>
+
+      <dl class="fields fields--sheet">
+        <div><dt><%= t(site.ui.address) %></dt><dd><%= t(site.contact.address) %></dd></div>
+        <div><dt><%= t(site.ui.phone) %></dt><dd><a href="<%= tel(site.contact.phone) %>"><%= site.contact.phone %></a></dd></div>
+        <div><dt><%= t(site.ui.email) %></dt><dd><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a></dd></div>
+        <div><dt><%= t(site.ui.hours) %></dt><dd><%= t(site.contact.hours) %></dd></div>
+        <% for (const row of c.location.transit) { %>
+        <div><dt><%= t(row.label) %></dt><dd><%= t(row.text) %></dd></div>
+        <% } %>
+      </dl>
+
+      <ul class="button-row">
+        <% for (const key of ['naver', 'kakao', 'google']) { %>
+        <li>
+          <% if (site.contact.maps[key]) { %>
+          <a class="btn btn--outline" href="<%= site.contact.maps[key] %>" target="_blank" rel="noopener"><%= t(c.location.mapLinks[key]) %><span class="visually-hidden"> (<%= t(site.ui.newWindow) %>)</span></a>
+          <% } else { %>
+          <span class="btn btn--outline is-disabled" aria-disabled="true"><%= t(c.location.mapLinks[key]) %></span>
+          <% } %>
+        </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<%- include('consult-band') %>

@@ -1,0 +1,43 @@
+<%
+  const categoryLabel = (id) => (c.categories.find((item) => item.id === id) || {}).label;
+%>
+<%- include('page-head', { title: c.head.title, lead: c.head.lead }) %>
+
+<section class="band">
+  <div class="wrap sec">
+    <%# The four boards. Each button is also a link target: news.html#laws opens that board. %>
+    <div class="sec__head">
+      <div class="filter" role="group" aria-label="<%= t(c.labels.filter) %>" data-filter>
+        <button class="filter__button" type="button" data-filter-value="all" aria-pressed="true"><%= t(c.labels.all) %></button>
+        <% for (const category of c.categories) { %>
+        <button class="filter__button" type="button" id="<%= category.id %>" data-filter-value="<%= category.id %>" aria-pressed="false"><%= t(category.label) %></button>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="sec__body">
+      <ul class="ledger ledger--full" data-filter-list>
+        <% for (const post of c.posts) { %>
+        <li class="ledger__row" data-category="<%= post.category %>">
+          <time class="ledger__date"<%- post.date ? ` datetime="${post.date}"` : '' %>><%= formatDate(post.date) %></time>
+          <span class="ledger__category"><%= t(categoryLabel(post.category)) %></span>
+          <div class="ledger__main">
+            <h2 class="ledger__title">
+              <% if (post.url) { %>
+              <a href="<%= post.url %>"><%= t(post.title) %></a>
+              <% } else { %>
+              <%= t(post.title) %>
+              <% } %>
+            </h2>
+            <p class="ledger__excerpt"><%= t(post.excerpt) %></p>
+            <% if (post.source) { %><p class="ledger__source"><%= t(post.source) %></p><% } %>
+          </div>
+        </li>
+        <% } %>
+      </ul>
+      <p class="ledger__empty" data-filter-empty hidden><%= t(c.labels.empty) %></p>
+    </div>
+  </div>
+</section>
+
+<%- include('consult-band') %>

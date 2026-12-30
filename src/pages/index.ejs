@@ -1,0 +1,146 @@
+<%
+  const leaders = data.people.leadership.members;
+  const services = data.services.items;
+  const cases = data.cases.success.items.slice(0, c.cases.count);
+  const posts = data.news.posts.slice(0, c.news.count);
+  const categoryLabel = (id) => (data.news.categories.find((item) => item.id === id) || {}).label;
+%>
+
+<%# ---------------------------------------------------------------- Hero %>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__top">
+    <h1 class="hero__title" id="hero-title" style="--fit: <%= fitEm(t(c.hero.title)) %>">
+      <% for (const line of [].concat(t(c.hero.title))) { %><span class="hero__line"><%- keepPairs(line) %></span> <% } %>
+    </h1>
+    <div class="hero__side">
+      <p class="hero__lead"><%= t(c.hero.lead) %></p>
+      <p class="hero__actions">
+        <a class="btn btn--primary" href="<%= href(c.hero.primary.href) %>"><%= t(c.hero.primary.label) %></a>
+        <a class="link" href="<%= href(c.hero.secondary.href) %>"><%= t(c.hero.secondary.label) %></a>
+      </p>
+    </div>
+  </div>
+
+  <%# The leadership photo sheet: eight ID-photo frames. Photos come from content/people.js. %>
+  <div class="roster band--celadon">
+    <div class="wrap">
+      <div class="roster__head">
+        <h2 class="roster__title"><%= t(c.hero.rosterTitle) %></h2>
+        <a class="link" href="<%= href('people.html#leadership') %>"><%= t(c.hero.rosterLink) %></a>
+      </div>
+      <ul class="roster__sheet">
+        <% leaders.forEach((person, index) => { %>
+        <li>
+          <a class="roster__item" href="<%= href(`people.html#${person.id}`) %>">
+            <%- include('photo', { image: person.photo, alt: '', note: t(site.ui.photo), eager: true }) %>
+            <% if (index === leaders.length - 1) { %>
+            <%# The office seal, stamped over the corner of the last photo. %>
+            <svg class="seal roster__seal" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#seal-pressed"/></svg>
+            <% } %>
+            <span class="roster__name"><%= t(person.name) %></span>
+            <span class="roster__role"><%= t(person.role) %></span>
+          </a>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<%# -------------------------------------------------------------- Vision %>
+<section class="band" aria-labelledby="vision-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="vision-title"><%= t(data.about.vision.title) %></h2>
+    </header>
+    <div class="sec__body">
+      <p class="statement"><%= t(data.about.vision.statement) %></p>
+      <p class="statement-link"><a class="link" href="<%= href('about.html#greeting') %>"><%= t(c.vision.link) %></a></p>
+    </div>
+  </div>
+</section>
+
+<%# ------------------------------------------------------------ Services %>
+<section class="band" aria-labelledby="services-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="services-title"><%= t(c.services.title) %></h2>
+      <p class="sec__lead"><%= t(c.services.lead) %></p>
+      <p class="sec__more"><a class="link" href="<%= href('services.html') %>"><%= t(c.services.link) %></a></p>
+    </header>
+    <div class="sec__body">
+      <ul class="index">
+        <% for (const service of services) { %>
+        <li>
+          <a class="index__row" href="<%= href(`services.html#${service.id}`) %>">
+            <span class="index__title"><%= t(service.title) %></span>
+            <span class="index__text"><%= t(service.summary) %></span>
+            <% if (service.codes && service.codes.length) { %>
+            <span class="index__codes">
+              <% for (const code of service.codes) { %><span class="code"><%= code %></span><% } %>
+            </span>
+            <% } %>
+          </a>
+        </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<%# --------------------------------------------------------------- Cases %>
+<section class="band band--celadon" aria-labelledby="cases-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="cases-title"><%= t(c.cases.title) %></h2>
+      <p class="sec__lead"><%= t(c.cases.lead) %></p>
+      <p class="sec__more">
+        <a class="link" href="<%= href('cases.html#success') %>"><%= t(c.cases.link) %></a>
+        <a class="link" href="<%= href('cases.html#videos') %>"><%= t(c.cases.videoLink) %></a>
+      </p>
+    </header>
+    <div class="sec__body">
+      <ul class="files files--3">
+        <% for (const item of cases) { %>
+        <li class="file">
+          <p class="file__category"><%= t((serviceById(item.service) || {}).title) %></p>
+          <h3 class="file__title"><%= t(item.title) %></h3>
+          <p class="file__text"><%= t(item.summary) %></p>
+          <p class="file__foot">
+            <span class="stamp"><%= t(item.outcome) %></span>
+            <% if (item.date) { %><span class="file__date"><%= String(item.date).replace(/-/g, '.') %></span><% } %>
+          </p>
+        </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<%# ---------------------------------------------------------------- News %>
+<section class="band" aria-labelledby="news-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="news-title"><%= t(c.news.title) %></h2>
+      <p class="sec__lead"><%= t(c.news.lead) %></p>
+      <p class="sec__more"><a class="link" href="<%= href('news.html') %>"><%= t(c.news.link) %></a></p>
+    </header>
+    <div class="sec__body">
+      <ul class="ledger">
+        <% for (const post of posts) { %>
+        <li class="ledger__row">
+          <time class="ledger__date"<%- post.date ? ` datetime="${post.date}"` : '' %>><%= formatDate(post.date) %></time>
+          <span class="ledger__category"><%= t(categoryLabel(post.category)) %></span>
+          <% if (post.url) { %>
+          <a class="ledger__title" href="<%= post.url %>"><%= t(post.title) %></a>
+          <% } else { %>
+          <span class="ledger__title"><%= t(post.title) %></span>
+          <% } %>
+        </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<%- include('consult-band') %>

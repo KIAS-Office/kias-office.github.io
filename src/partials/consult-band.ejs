@@ -1,0 +1,30 @@
+<%# Closing block: how to request a consultation. Text in content/site.js → consult. %>
+<section class="band band--ink" aria-labelledby="consult-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="consult-title"><%= t(site.consult.title) %></h2>
+      <p class="sec__lead"><%= t(site.consult.lead) %></p>
+    </header>
+    <div class="sec__body consult">
+      <div class="consult__col">
+        <h3 class="consult__title"><%= t(site.consult.online.title) %></h3>
+        <p><%= t(site.consult.online.text) %></p>
+        <dl class="fields fields--on-ink">
+          <div><dt><%= t(site.ui.email) %></dt><dd><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a></dd></div>
+          <div><dt><%= t(site.ui.mobile) %></dt><dd><a href="<%= tel(site.contact.mobile) %>"><%= site.contact.mobile %></a></dd></div>
+        </dl>
+        <a class="btn btn--light" href="<%= href('contact.html#online') %>"><%= t(site.consult.online.link) %></a>
+      </div>
+      <div class="consult__col">
+        <h3 class="consult__title"><%= t(site.consult.offline.title) %></h3>
+        <p><%= t(site.consult.offline.text) %></p>
+        <dl class="fields fields--on-ink">
+          <div><dt><%= t(site.ui.address) %></dt><dd><%= t(site.contact.address) %></dd></div>
+          <div><dt><%= t(site.ui.officePhone) %></dt><dd><a href="<%= tel(site.contact.phone) %>"><%= site.contact.phone %></a></dd></div>
+          <div><dt><%= t(site.ui.hours) %></dt><dd><%= t(site.contact.hours) %></dd></div>
+        </dl>
+        <a class="btn btn--ghost-light" href="<%= href('contact.html#offline') %>"><%= t(site.consult.offline.link) %></a>
+      </div>
+    </div>
+  </div>
+</section>

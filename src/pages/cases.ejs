@@ -1,0 +1,76 @@
+<%- include('page-head', {
+  title: c.head.title,
+  lead: c.head.lead,
+  subnav: [
+    { href: '#success', label: c.success.title },
+    { href: '#videos', label: c.videos.title },
+  ],
+}) %>
+
+<%# ---------------------------------------------------------- 성공 사례 %>
+<section class="band" id="success" aria-labelledby="success-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="success-title"><%= t(c.success.title) %></h2>
+      <p class="sec__lead"><%= t(c.success.lead) %></p>
+    </header>
+    <div class="sec__body">
+      <ul class="files files--3">
+        <% for (const item of c.success.items) { %>
+        <li class="file">
+          <p class="file__category"><%= t((serviceById(item.service) || {}).title) %></p>
+          <h3 class="file__title"><%= t(item.title) %></h3>
+          <p class="file__text"><%= t(item.summary) %></p>
+          <p class="file__foot">
+            <span class="stamp"><%= t(item.outcome) %></span>
+            <% if (item.date) { %><span class="file__date"><%= String(item.date).replace(/-/g, '.') %></span><% } %>
+          </p>
+        </li>
+        <% } %>
+      </ul>
+      <p class="fine-print"><%= t(c.success.note) %></p>
+    </div>
+  </div>
+</section>
+
+<%# --------------------------------------------- 영상으로 보는 성공사례 %>
+<section class="band band--celadon" id="videos" aria-labelledby="videos-title">
+  <div class="wrap sec">
+    <header class="sec__head">
+      <h2 class="sec__title" id="videos-title"><%= t(c.videos.title) %></h2>
+      <p class="sec__lead"><%= t(c.videos.lead) %></p>
+    </header>
+    <div class="sec__body">
+      <ul class="videos">
+        <% c.videos.items.forEach((video, index) => { %>
+        <% const poster = findImage(video.poster); %>
+        <li class="video">
+          <button class="video__frame" type="button" data-video
+                  data-youtube="<%= video.youtube || '' %>"
+                  data-file="<%= video.file ? asset(video.file) : '' %>"
+                  data-title="<%= t(video.title) %>">
+            <% if (poster) { %><img src="<%= asset(poster) %>" alt="" loading="lazy" decoding="async"><% } %>
+            <svg class="video__play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#play"/></svg>
+            <% if (video.ai) { %><span class="video__badge"><%= t(c.videos.aiBadge) %></span><% } %>
+            <span class="video__duration"><%= video.duration %></span>
+            <span class="visually-hidden"><%= t(c.videos.play) %>: <%= t(video.title) %></span>
+          </button>
+          <p class="video__category"><%= t((serviceById(video.service) || {}).title) %></p>
+          <h3 class="video__title"><%= t(video.title) %></h3>
+        </li>
+        <% }) %>
+      </ul>
+      <p class="fine-print"><%= t(c.videos.aiNotice) %></p>
+    </div>
+  </div>
+</section>
+
+<dialog class="dialog dialog--video" id="video-dialog" aria-labelledby="video-dialog-title" data-coming-soon="<%= t(c.videos.comingSoon) %>">
+  <div class="dialog__panel">
+    <button class="dialog__close" type="button" data-dialog-close><%= t(site.ui.close) %></button>
+    <h2 class="dialog__title" id="video-dialog-title"></h2>
+    <div class="video-player" data-video-player></div>
+  </div>
+</dialog>
+
+<%- include('consult-band') %>

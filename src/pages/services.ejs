@@ -1,0 +1,46 @@
+<%- include('page-head', { title: c.head.title, lead: c.head.lead }) %>
+
+<section class="band">
+  <div class="wrap sec">
+    <%# The list of services stays in view on wide screens and marks the one being read. %>
+    <nav class="sec__head service-index" aria-label="<%= t(c.labels.index) %>" data-scrollspy>
+      <ul>
+        <% for (const service of c.items) { %>
+        <li><a href="#<%= service.id %>"><%= t(service.title) %></a></li>
+        <% } %>
+      </ul>
+    </nav>
+
+    <div class="sec__body services">
+      <% for (const service of c.items) { %>
+      <article class="service" id="<%= service.id %>" aria-labelledby="<%= service.id %>-title">
+        <h2 class="service__title" id="<%= service.id %>-title"><%= t(service.title) %></h2>
+        <p class="service__summary"><%= t(service.summary) %></p>
+        <div class="service__detail">
+          <div class="service__block">
+            <h3 class="service__label"><%= t(c.labels.items) %></h3>
+            <ul class="lines">
+              <% for (const item of service.items) { %>
+              <li><%= t(item) %></li>
+              <% } %>
+            </ul>
+          </div>
+          <% if (service.codes && service.codes.length) { %>
+          <div class="service__block service__block--codes">
+            <h3 class="service__label"><%= t(c.labels.codes) %></h3>
+            <p class="codes">
+              <% for (const code of service.codes) { %><span class="code"><%= code %></span><% } %>
+            </p>
+          </div>
+          <% } %>
+        </div>
+        <p class="service__ask">
+          <a class="link" href="<%= href(`contact.html?service=${service.id}#online`) %>"><%= t(c.labels.ask) %><span class="visually-hidden">: <%= t(service.title) %></span></a>
+        </p>
+      </article>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('consult-band') %>
