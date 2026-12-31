@@ -41,27 +41,40 @@ module.exports = {
     shareImage: 'img/share.png',
   },
 
-  /* PLACEHOLDER — office details. Used in the footer, the contact page and "Location". */
+  /* PLACEHOLDER — office details. Used in the footer, the contact page and "Location".
+     The address, maps, phone, hours and representative are real. The mobile number and
+     business number are still samples, and the email is not decided yet. */
   contact: {
     address: {
-      ko: '○○시 ○○구 ○○로 00, 0층 (우편번호 00000)',
-      en: '0F, 00 ○○-ro, ○○-gu, ○○ 00000, Republic of Korea',
+      ko: '서울 관악구 남부순환로 1888, 302호 (우편번호 08789)',
+      en: 'Unit 302, 1888 Nambusunhwan-ro, Gwanak-gu, Seoul 08789, Republic of Korea',
     },
-    phone: '000-000-0000', // 상담 접수 대표번호
+    phone: '+82 10-5920-8703', // 상담 접수 대표번호
     mobile: '010-0000-0000',
+    // The email below is a sample. While emailPending has text, the pages show that text instead.
+    // When the real email is ready: write it in `email` and change emailPending to ''.
     email: 'info@adminoffice.kr',
+    emailPending: { ko: '준비 중', en: 'To be announced' },
     hours: {
       ko: '평일 09:00–18:00 (주말·공휴일 휴무)',
       en: 'Monday to Friday, 09:00–18:00 (closed on weekends and public holidays)',
     },
     businessNumber: '000-00-00000', // 사업자등록번호
-    representative: { ko: '○○○', en: 'Full Name' },
+    representative: { ko: '아만울라', en: 'Aman, Ullah (Dr.)' },
 
-    // Map links. Paste the share links from each map service.
-    maps: { naver: '', kakao: '', google: '' },
-    // Optional: an embeddable map URL (Google Maps "Embed a map" src, or a Kakao/Naver map page).
-    // When filled in, it replaces the map placeholder on the About page.
-    mapEmbed: '',
+    // Map links for the three buttons. Each one looks up 서울 관악구 남부순환로 1888.
+    maps: {
+      naver: 'https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EB%82%A8%EB%B6%80%EC%88%9C%ED%99%98%EB%A1%9C%201888?c=19.54,0,0,0,dh',
+      kakao: 'https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EB%82%A8%EB%B6%80%EC%88%9C%ED%99%98%EB%A1%9C%201888',
+      google: 'https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%20%EA%B4%80%EC%95%85%EA%B5%AC%20%EB%82%A8%EB%B6%80%EC%88%9C%ED%99%98%EB%A1%9C%201888',
+    },
+    // The map shown on the About page: in Google Maps choose Share > "Embed a map" and paste
+    // the src address here. The two differ only in the map's language (!1sko and !1sen).
+    // Naver Map cannot be used here, because it refuses to be shown inside other websites.
+    mapEmbed: {
+      ko: 'https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x357ca02686f9bf93%3A0x53a3bed44cb44e97!2z7ISc7Jq47Yq567OE7IucIOq0gOyVheq1rCDrgqjrtoDsiJztmZjroZwgMTg4OA!5e0!3m2!1sko!2skr!4v1798677497008!5m2!1sko!2skr',
+      en: 'https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x357ca02686f9bf93%3A0x53a3bed44cb44e97!2z7ISc7Jq47Yq567OE7IucIOq0gOyVheq1rCDrgqjrtoDsiJztmZjroZwgMTg4OA!5e0!3m2!1sen!2skr!4v1798677497008!5m2!1sen!2skr',
+    },
   },
 
   // CONSULTATION FORM

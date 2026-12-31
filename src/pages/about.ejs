@@ -57,8 +57,8 @@
       <p class="sec__lead"><%= t(site.contact.address) %></p>
     </header>
     <div class="sec__body">
-      <% if (site.contact.mapEmbed) { %>
-      <div class="map"><iframe src="<%= site.contact.mapEmbed %>" title="<%= t(c.location.title) %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <% if (t(site.contact.mapEmbed)) { %>
+      <div class="map"><iframe src="<%= t(site.contact.mapEmbed) %>" title="<%= t(c.location.title) %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
       <% } else { %>
       <div class="map map--empty">
         <svg class="map__pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#pin"/></svg>
@@ -69,10 +69,10 @@
       <dl class="fields fields--sheet">
         <div><dt><%= t(site.ui.address) %></dt><dd><%= t(site.contact.address) %></dd></div>
         <div><dt><%= t(site.ui.phone) %></dt><dd><a href="<%= tel(site.contact.phone) %>"><%= site.contact.phone %></a></dd></div>
-        <div><dt><%= t(site.ui.email) %></dt><dd><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a></dd></div>
+        <div><dt><%= t(site.ui.email) %></dt><dd><% if (t(site.contact.emailPending)) { %><%= t(site.contact.emailPending) %><% } else { %><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a><% } %></dd></div>
         <div><dt><%= t(site.ui.hours) %></dt><dd><%= t(site.contact.hours) %></dd></div>
         <% for (const row of c.location.transit) { %>
-        <div><dt><%= t(row.label) %></dt><dd><%= t(row.text) %></dd></div>
+        <div><dt><%= t(row.label) %></dt><dd><% if (Array.isArray(row.text)) { %><% for (const line of row.text) { %><p><%= t(line) %></p><% } %><% } else { %><%= t(row.text) %><% } %></dd></div>
         <% } %>
       </dl>
 

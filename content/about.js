@@ -41,8 +41,8 @@ module.exports = {
       },
     ],
     signature: {
-      role: { ko: 'KIAS 행정사합동사무소 대표 행정사', en: 'Representative Administrative Attorney, KIAS' },
-      name: { ko: '○○○', en: 'Full Name' },
+      role: { ko: 'KIAS 행정사합동사무소 대표행정사', en: 'Chief Admin. Attorney, KIAS' },
+      name: { ko: '아만울라', en: 'Aman, Ullah (Dr.)' },
     },
     photo: 'img/people/leader-01', // the representative's portrait (same file as the first leader)
   },
@@ -56,22 +56,29 @@ module.exports = {
     },
   },
 
-  /* PLACEHOLDER — directions. The address, phone and hours come from content/site.js. */
+  /* Directions. The address, phone and hours come from content/site.js. */
   location: {
     title: { ko: '오시는 길', en: 'Location & directions' },
     mapPlaceholder: { ko: '지도가 들어갈 자리입니다', en: 'The map goes here' },
     transit: [
       {
         label: { ko: '지하철', en: 'Subway' },
-        text: { ko: '○호선 ○○역 ○번 출구에서 걸어서 ○분', en: 'Line ○, ○○ Station, Exit ○, then ○ minutes on foot' },
+        // One line per station.
+        text: [
+          { ko: '2호선 낙성대역 4번 출구에서 걸어서 약 4분', en: 'Line 2, Nakseongdae Station (낙성대역), Exit\u00a04, then about 4 minutes on foot' },
+          { ko: '2호선 서울대입구역 1번 출구에서 걸어서 약 6분', en: 'Line 2, Seoul National University Station (서울대입구역), Exit\u00a01, then about 6 minutes on foot' },
+        ],
       },
       {
         label: { ko: '버스', en: 'Bus' },
-        text: { ko: '○○ 정류장 하차 (○○○번, ○○○번)', en: 'Get off at the ○○ stop (routes ○○○, ○○○)' },
+        text: { ko: '낙성대동 정류장 하차', en: 'Get off at the Nakseongdae-dong (낙성대동) stop' },
       },
       {
         label: { ko: '주차', en: 'Parking' },
-        text: { ko: '건물 주차장 이용 안내가 들어갑니다', en: 'Information on parking in the building goes here' },
+        text: [
+          { ko: '건물 외부 주차장 이용 가능', en: 'Outdoor parking at the building' },
+          { ko: '근처 공영주차장도 있음', en: 'Public parking is also available nearby' },
+        ],
       },
     ],
     mapLinks: {

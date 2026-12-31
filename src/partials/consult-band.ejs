@@ -10,7 +10,7 @@
         <h3 class="consult__title"><%= t(site.consult.online.title) %></h3>
         <p><%= t(site.consult.online.text) %></p>
         <dl class="fields fields--on-ink">
-          <div><dt><%= t(site.ui.email) %></dt><dd><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a></dd></div>
+          <div><dt><%= t(site.ui.email) %></dt><dd><% if (t(site.contact.emailPending)) { %><%= t(site.contact.emailPending) %><% } else { %><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a><% } %></dd></div>
           <div><dt><%= t(site.ui.mobile) %></dt><dd><a href="<%= tel(site.contact.mobile) %>"><%= site.contact.mobile %></a></dd></div>
         </dl>
         <a class="btn btn--light" href="<%= href('contact.html#online') %>"><%= t(site.consult.online.link) %></a>

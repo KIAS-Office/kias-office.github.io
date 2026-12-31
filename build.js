@@ -270,9 +270,11 @@ function build() {
         keepPairs,
         /** Longest line of a headline in em, plus a little air (see widthInEm). */
         fitEm: (lines) => (Math.max(...[].concat(lines).map(widthInEm)) * 1.04).toFixed(2),
-        /** 'tel:' link from a Korean phone number. */
+        /** 'tel:' link from a Korean phone number, written as 010-… or as +82 10-… */
         tel: (number) => {
-          const digits = String(number || '').replace(/\D/g, '');
+          const text = String(number || '').trim();
+          const digits = text.replace(/\D/g, '');
+          if (text.startsWith('+')) return `tel:+${digits}`;
           return digits.startsWith('0') ? `tel:+82${digits.slice(1)}` : `tel:${digits}`;
         },
         /** '2026-03-05' → '2026.03.05' (ko) or '5 Mar 2026' (en). Empty dates show a placeholder. */

@@ -69,6 +69,15 @@
   line-height: 1.75;
 }
 
+/* Korean names inside English text stay in one piece. */
+.fields dd {
+  word-break: keep-all;
+}
+
+.fields dd p + p {
+  margin-top: 6px;
+}
+
 .fields a {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;

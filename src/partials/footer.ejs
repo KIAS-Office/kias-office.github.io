@@ -22,8 +22,10 @@
       <div>
         <dt><%= t(site.footer.labels.reception) %></dt>
         <dd>
-          <a href="<%= tel(site.contact.phone) %>"><%= site.contact.phone %></a><br>
-          <a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a>
+          <a href="<%= tel(site.contact.phone) %>"><%= site.contact.phone %></a>
+          <% if (!t(site.contact.emailPending)) { %>
+          <br><a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a>
+          <% } %>
         </dd>
       </div>
       <div>
